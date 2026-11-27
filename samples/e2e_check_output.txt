@@ -1,0 +1,4 @@
+  ✓ snapshot
+  ✓ ENGINE_OVERHEAT
+  ✓ GEOFENCE_BREACH
+PASS  fleet-tracking -> transform -> vehicle-health + geofence-alerts  (event -> transform output 2 ms)

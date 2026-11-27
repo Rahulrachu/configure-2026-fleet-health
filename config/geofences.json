@@ -1,0 +1,142 @@
+{
+  "_comment": "Synthetic geofences over Bengaluru. polygon = [[lat, lon], ...]. kinds: restricted | depot | speed_zone | customer",
+  "geofences": [
+    {
+      "id": "gf-restricted-cbd",
+      "name": "Vidhana Soudha Secure Zone",
+      "kind": "restricted",
+      "severity": "critical",
+      "polygon": [
+        [
+          12.9797,
+          77.59529
+        ],
+        [
+          12.9836,
+          77.593
+        ],
+        [
+          12.9836,
+          77.5884
+        ],
+        [
+          12.9797,
+          77.58611
+        ],
+        [
+          12.9758,
+          77.5884
+        ],
+        [
+          12.9758,
+          77.593
+        ]
+      ]
+    },
+    {
+      "id": "gf-depot-ecity",
+      "name": "Electronic City Depot",
+      "kind": "depot",
+      "severity": "info",
+      "polygon": [
+        [
+          12.8392,
+          77.6532
+        ],
+        [
+          12.8392,
+          77.6672
+        ],
+        [
+          12.8512,
+          77.6672
+        ],
+        [
+          12.8512,
+          77.6532
+        ]
+      ]
+    },
+    {
+      "id": "gf-depot-whitefield",
+      "name": "Whitefield Hub",
+      "kind": "depot",
+      "severity": "info",
+      "polygon": [
+        [
+          12.9648,
+          77.744
+        ],
+        [
+          12.9648,
+          77.756
+        ],
+        [
+          12.9748,
+          77.756
+        ],
+        [
+          12.9748,
+          77.744
+        ]
+      ]
+    },
+    {
+      "id": "gf-school-koramangala",
+      "name": "Koramangala School Zone",
+      "kind": "speed_zone",
+      "severity": "warning",
+      "speed_limit_kph": 25,
+      "polygon": [
+        [
+          12.9352,
+          77.62878
+        ],
+        [
+          12.93884,
+          77.62664
+        ],
+        [
+          12.93884,
+          77.62236
+        ],
+        [
+          12.9352,
+          77.62022
+        ],
+        [
+          12.93156,
+          77.62236
+        ],
+        [
+          12.93156,
+          77.62664
+        ]
+      ]
+    },
+    {
+      "id": "gf-airport-cargo",
+      "name": "KIA Air Cargo Terminal",
+      "kind": "customer",
+      "severity": "info",
+      "polygon": [
+        [
+          13.1896,
+          77.6966
+        ],
+        [
+          13.1896,
+          77.7166
+        ],
+        [
+          13.2076,
+          77.7166
+        ],
+        [
+          13.2076,
+          77.6966
+        ]
+      ]
+    }
+  ]
+}

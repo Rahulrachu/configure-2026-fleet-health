@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fleet Health · Live on Condense</title>
+  <meta name="description" content="Real-time fleet health and geofence monitoring streaming through Condense Kafka." />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div class="app">
+  <!-- ============================== TOP BAR ============================== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#bm)" opacity=".14"/>
+        <path d="M5 17h5l2.5-6 4 12 3-8 2 2H27" fill="none" stroke="url(#bm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">Fleet Health</div>
+        <div class="brand-sub">Real-time mobility intelligence</div>
+      </div>
+    </div>
+
+    <nav class="pipeline" aria-label="Streaming pipeline">
+      <div class="pipe-node" id="pn-tracking">
+        <span class="pipe-dot"></span>
+        <div><div class="pipe-topic" data-topic="tracking">fleet-tracking</div><div class="pipe-rate"><b id="rate-tracking">0.0</b> msg/s</div></div>
+      </div>
+      <div class="pipe-flow"><i></i></div>
+      <div class="pipe-node transform">
+        <svg viewBox="0 0 24 24" class="pipe-ico"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div><div class="pipe-topic">Condense transform</div><div class="pipe-rate">score · alert · geofence</div></div>
+      </div>
+      <div class="pipe-flow"><i></i></div>
+      <div class="pipe-outs">
+        <div class="pipe-node small" id="pn-health"><span class="pipe-dot"></span><div class="pipe-topic" data-topic="health">vehicle-health</div><div class="pipe-rate"><b id="rate-health">0.0</b>/s</div></div>
+        <div class="pipe-node small" id="pn-geofence"><span class="pipe-dot"></span><div class="pipe-topic" data-topic="geofence">geofence-alerts</div><div class="pipe-rate"><b id="rate-geofence">0.0</b>/s</div></div>
+      </div>
+    </nav>
+
+    <div class="top-right">
+      <div class="latency" title="Event time at vehicle → rendered on dashboard (p50 / p95)">
+        <div class="lat-label">End-to-end latency</div>
+        <div class="lat-val"><b id="lat-p50">—</b><span>ms p50</span><em id="lat-p95">p95 —</em></div>
+      </div>
+      <div class="live" id="live"><span></span><b>CONNECTING</b></div>
+      <div class="clock"><b id="clock">--:--:--</b><span>IST</span></div>
+    </div>
+  </header>
+
+  <!-- ============================== FLEET LIST ============================== -->
+  <aside class="panel fleet-panel">
+    <div class="panel-head">
+      <div><h2>Fleet</h2><p><span id="fleet-count">0</span> vehicles · synthetic</p></div>
+      <div class="seg" role="tablist">
+        <button class="on" data-sort="score">Health</button><button data-sort="id">ID</button>
+      </div>
+    </div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" placeholder="Search vehicle, driver, model" autocomplete="off" /></div>
+    <div class="status-bar" id="status-bar"><i class="healthy"></i><i class="watch"></i><i class="critical"></i></div>
+    <ul class="vehicle-list" id="vehicle-list">
+      <li class="empty">Waiting for the first health snapshot on <code>vehicle-health</code>…</li>
+    </ul>
+  </aside>
+
+  <!-- ============================== MAP ============================== -->
+  <main class="map-wrap">
+    <div id="map"></div>
+    <section class="kpis">
+      <div class="kpi">
+        <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" id="kpi-ring"/></svg>
+        <div><div class="kpi-label">Fleet health</div><div class="kpi-val"><b id="kpi-health">—</b><span>/100</span></div></div>
+      </div>
+      <div class="kpi">
+        <div><div class="kpi-label">Online</div><div class="kpi-val"><b id="kpi-online">0</b><span id="kpi-total">/0</span></div>
+        <div class="kpi-mini" id="kpi-status"><i class="healthy"></i>0 <i class="watch"></i>0 <i class="critical"></i>0</div></div>
+      </div>
+      <div class="kpi crit">
+        <div><div class="kpi-label">Open critical</div><div class="kpi-val"><b id="kpi-critical">0</b><span id="kpi-open">of 0 open</span></div></div>
+      </div>
+      <div class="kpi wide">
+        <div><div class="kpi-label">Events processed</div><div class="kpi-val"><b id="kpi-total-events">0</b></div></div>
+        <svg class="spark" id="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><path id="spark-area" class="spark-area"/><path id="spark-line" class="spark-line"/></svg>
+      </div>
+    </section>
+
+    <div class="legend">
+      <span><i class="dot healthy"></i>Healthy</span><span><i class="dot watch"></i>Watch</span><span><i class="dot critical"></i>Critical</span><span><i class="dot offline"></i>Offline</span>
+      <span class="sep"></span>
+      <span><i class="zone restricted"></i>Restricted</span><span><i class="zone depot"></i>Depot</span><span><i class="zone speed_zone"></i>Speed zone</span><span><i class="zone customer"></i>Customer</span>
+    </div>
+
+    <!-- vehicle drawer -->
+    <section class="drawer" id="drawer" aria-hidden="true">
+      <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+      <div class="drawer-grid">
+        <div class="d-id">
+          <div class="d-gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="g-bg"/><circle cx="60" cy="60" r="50" class="g-fg" id="d-gauge"/></svg><div class="d-score"><b id="d-score">—</b><span id="d-status">—</span></div></div>
+          <div>
+            <h3 id="d-title">—</h3>
+            <p id="d-sub">—</p>
+            <div class="d-tags" id="d-tags"></div>
+          </div>
+        </div>
+        <div class="d-components" id="d-components"></div>
+        <div class="d-signals" id="d-signals"></div>
+        <div class="d-history">
+          <div class="d-h-label">Health · last 3 min</div>
+          <svg viewBox="0 0 300 70" preserveAspectRatio="none" id="d-hist"><path id="d-hist-area" class="spark-area"/><path id="d-hist-line" class="spark-line"/><line x1="0" x2="300" y1="28" y2="28" class="thr"/></svg>
+          <div class="d-pred" id="d-pred"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== ALERTS ============================== -->
+  <aside class="panel alerts-panel">
+    <div class="panel-head">
+      <div><h2>Live alerts</h2><p><span id="alert-count">0</span> in feed · from <code>vehicle-health</code> + <code>geofence-alerts</code></p></div>
+    </div>
+    <div class="chips" id="chips">
+      <button class="on" data-f="all">All</button>
+      <button data-f="critical">Critical</button>
+      <button data-f="health">Health</button>
+      <button data-f="predictive">Predictive</button>
+      <button data-f="geofence">Geofence</button>
+      <button data-f="connectivity">Connectivity</button>
+    </div>
+    <ul class="alert-list" id="alert-list">
+      <li class="empty">No alerts yet. The fleet is quiet.</li>
+    </ul>
+  </aside>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

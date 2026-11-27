@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0F17"/><stop offset="1" stop-color="#06080D"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5EEAD4"/></marker>
+    <style>
+      .box{fill:#0E131D;stroke:rgba(148,163,184,.22);stroke-width:1.2}
+      .t{fill:#E6EBF3;font-size:15px;font-weight:700}
+      .s{fill:#8692A6;font-size:12px}
+      .m{fill:#5EEAD4;font-size:12.5px;font-family:JetBrains Mono, Menlo, monospace;font-weight:600}
+      .ln{stroke:#5EEAD4;stroke-width:1.8;fill:none;marker-end:url(#a)}
+      .cap{fill:#5B6577;font-size:11px;letter-spacing:.12em}
+    </style>
+  </defs>
+  <rect width="1200" height="520" rx="22" fill="url(#bg)"/>
+  <text x="40" y="48" class="t" font-size="20">Fleet Health · real-time pipeline on Condense</text>
+  <text x="40" y="72" class="s">All data synthetic. Every arrow is a live Kafka stream; nothing is batch.</text>
+
+  <!-- condense boundary -->
+  <rect x="260" y="104" width="720" height="370" rx="18" fill="rgba(129,140,248,.05)" stroke="rgba(129,140,248,.35)" stroke-dasharray="6 6"/>
+  <text x="284" y="130" class="cap">CONDENSE WORKSPACE · MANAGED KAFKA</text>
+
+  <!-- simulator -->
+  <rect x="40" y="200" width="190" height="120" rx="14" class="box"/>
+  <text x="58" y="232" class="t">fleet_simulator.py</text>
+  <text x="58" y="254" class="s">12 synthetic vehicles</text>
+  <text x="58" y="272" class="s">GPS + CAN @ 1 Hz each</text>
+  <text x="58" y="290" class="s">scripted demo incidents</text>
+  <text x="58" y="308" class="s">sink: kafka | http</text>
+
+  <!-- input connector -->
+  <rect x="290" y="200" width="170" height="120" rx="14" class="box"/>
+  <text x="308" y="232" class="t">Input connector</text>
+  <text x="308" y="254" class="s">HTTP(S) / Kafka ingest</text>
+  <text x="308" y="274" class="s">output topic →</text>
+  <text x="308" y="296" class="m">fleet-tracking</text>
+
+  <!-- transform -->
+  <rect x="510" y="168" width="210" height="184" rx="16" fill="#111827" stroke="url(#g)" stroke-width="1.6"/>
+  <text x="530" y="200" class="t">Custom Transform</text>
+  <text x="530" y="220" class="m">transform.py</text>
+  <text x="530" y="246" class="s">• 6-system health score</text>
+  <text x="530" y="266" class="s">• debounced alerts + resolve</text>
+  <text x="530" y="286" class="s">• predictive (trend → ETA)</text>
+  <text x="530" y="306" class="s">• geofence enter/exit/speed</text>
+  <text x="530" y="326" class="s">• telemetry-loss watchdog</text>
+
+  <!-- output topics -->
+  <rect x="770" y="160" width="190" height="70" rx="12" class="box"/>
+  <text x="788" y="188" class="m">vehicle-health</text>
+  <text x="788" y="208" class="s">snapshots + health alerts</text>
+  <rect x="770" y="290" width="190" height="70" rx="12" class="box"/>
+  <text x="788" y="318" class="m">geofence-alerts</text>
+  <text x="788" y="338" class="s">breach · depot · speeding</text>
+
+  <rect x="770" y="380" width="190" height="56" rx="12" class="box"/>
+  <text x="788" y="404" class="t" font-size="13">Output connector</text>
+  <text x="788" y="422" class="s">optional webhook / sink</text>
+
+  <!-- api + dashboard -->
+  <rect x="1004" y="190" width="166" height="140" rx="14" class="box"/>
+  <text x="1022" y="222" class="t">alerts_api.py</text>
+  <text x="1022" y="244" class="s">consumes all 3 topics</text>
+  <text x="1022" y="262" class="s">REST + SSE push</text>
+  <text x="1022" y="290" class="t" font-size="14">Live dashboard</text>
+  <text x="1022" y="310" class="s">map · scores · alerts</text>
+
+  <path d="M230 260H284" class="ln"/>
+  <path d="M460 260H504" class="ln"/>
+  <path d="M720 225L764 200" class="ln"/>
+  <path d="M720 295L764 322" class="ln"/>
+  <path d="M960 195L998 230" class="ln"/>
+  <path d="M960 325L998 290" class="ln"/>
+  <path d="M865 360V374" class="ln"/>
+  <path d="M375 320C375 500 1087 500 1087 336" class="ln" stroke-dasharray="4 5" opacity=".55"/>
+  <text x="610" y="506" class="s">fleet-tracking is also consumed by the API for live ingest-rate telemetry</text>
+</svg>

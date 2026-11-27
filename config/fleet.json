@@ -1,0 +1,207 @@
+{
+  "_comment": "Synthetic fleet. Never maps to real vehicles.",
+  "places": {
+    "ecity": [
+      12.8452,
+      77.6602
+    ],
+    "silkboard": [
+      12.9177,
+      77.6238
+    ],
+    "koramangala": [
+      12.9352,
+      77.6245
+    ],
+    "mgroad": [
+      12.9756,
+      77.605
+    ],
+    "indiranagar": [
+      12.9784,
+      77.6408
+    ],
+    "marathahalli": [
+      12.9591,
+      77.6974
+    ],
+    "whitefield": [
+      12.9698,
+      77.75
+    ],
+    "hebbal": [
+      13.0358,
+      77.597
+    ],
+    "airport": [
+      13.1986,
+      77.7066
+    ],
+    "yeshwanthpur": [
+      13.0285,
+      77.54
+    ],
+    "jayanagar": [
+      12.925,
+      77.5938
+    ],
+    "btm": [
+      12.9166,
+      77.6101
+    ],
+    "yelahanka": [
+      13.1007,
+      77.5963
+    ]
+  },
+  "routes": {
+    "R-ECITY-LOOP": [
+      "ecity",
+      "silkboard",
+      "koramangala",
+      "mgroad",
+      "indiranagar",
+      "marathahalli",
+      "silkboard",
+      "ecity"
+    ],
+    "R-WHITEFIELD": [
+      "whitefield",
+      "marathahalli",
+      "indiranagar",
+      "mgroad",
+      "indiranagar",
+      "marathahalli",
+      "whitefield"
+    ],
+    "R-AIRPORT": [
+      "hebbal",
+      "yelahanka",
+      "airport",
+      "yelahanka",
+      "hebbal"
+    ],
+    "R-NORTH": [
+      "yeshwanthpur",
+      "hebbal",
+      "indiranagar",
+      "mgroad",
+      "yeshwanthpur"
+    ],
+    "R-SOUTH": [
+      "jayanagar",
+      "btm",
+      "koramangala",
+      "silkboard",
+      "ecity",
+      "silkboard",
+      "jayanagar"
+    ],
+    "R-CITY": [
+      "mgroad",
+      "indiranagar",
+      "koramangala",
+      "btm",
+      "jayanagar",
+      "mgroad"
+    ]
+  },
+  "vehicles": [
+    {
+      "vehicle_id": "KA01-FH-1001",
+      "route": "R-ECITY-LOOP",
+      "start_fraction": 0.0,
+      "powertrain": "ICE",
+      "model": "Tata Signa 4825",
+      "driver": "Arjun Rao"
+    },
+    {
+      "vehicle_id": "KA01-FH-1002",
+      "route": "R-WHITEFIELD",
+      "start_fraction": 0.1,
+      "powertrain": "EV",
+      "model": "Eicher Pro 2049 EV",
+      "driver": "Meera Iyer"
+    },
+    {
+      "vehicle_id": "KA01-FH-1003",
+      "route": "R-CITY",
+      "start_fraction": 0.02,
+      "powertrain": "EV",
+      "model": "Tata Ace EV",
+      "driver": "Kiran Shetty"
+    },
+    {
+      "vehicle_id": "KA01-FH-1004",
+      "route": "R-AIRPORT",
+      "start_fraction": 0.3,
+      "powertrain": "ICE",
+      "model": "Ashok Leyland Boss",
+      "driver": "Faiz Khan"
+    },
+    {
+      "vehicle_id": "KA01-FH-1005",
+      "route": "R-NORTH",
+      "start_fraction": 0.15,
+      "powertrain": "ICE",
+      "model": "BharatBenz 1917R",
+      "driver": "Divya Nair"
+    },
+    {
+      "vehicle_id": "KA01-FH-1006",
+      "route": "R-SOUTH",
+      "start_fraction": 0.4,
+      "powertrain": "EV",
+      "model": "Mahindra Treo Zor",
+      "driver": "Suresh Gowda"
+    },
+    {
+      "vehicle_id": "KA01-FH-1007",
+      "route": "R-ECITY-LOOP",
+      "start_fraction": 0.5,
+      "powertrain": "ICE",
+      "model": "Tata Ultra T.16",
+      "driver": "Priya Menon"
+    },
+    {
+      "vehicle_id": "KA01-FH-1008",
+      "route": "R-WHITEFIELD",
+      "start_fraction": 0.6,
+      "powertrain": "EV",
+      "model": "Euler HiLoad EV",
+      "driver": "Rohit Das"
+    },
+    {
+      "vehicle_id": "KA01-FH-1009",
+      "route": "R-AIRPORT",
+      "start_fraction": 0.8,
+      "powertrain": "ICE",
+      "model": "Eicher Pro 3015",
+      "driver": "Anita Pillai"
+    },
+    {
+      "vehicle_id": "KA01-FH-1010",
+      "route": "R-CITY",
+      "start_fraction": 0.55,
+      "powertrain": "EV",
+      "model": "Tata Ace EV",
+      "driver": "Vikram Hegde"
+    },
+    {
+      "vehicle_id": "KA01-FH-1011",
+      "route": "R-SOUTH",
+      "start_fraction": 0.05,
+      "powertrain": "ICE",
+      "model": "Mahindra Furio 14",
+      "driver": "Sneha Kulkarni"
+    },
+    {
+      "vehicle_id": "KA01-FH-1012",
+      "route": "R-NORTH",
+      "start_fraction": 0.65,
+      "powertrain": "EV",
+      "model": "Switch IeV4",
+      "driver": "Naveen Kumar"
+    }
+  ]
+}

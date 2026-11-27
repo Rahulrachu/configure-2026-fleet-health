@@ -1,0 +1,6 @@
+# Runtime (tested with these exact versions)
+confluent-kafka==2.16.2
+fastapi==0.165.0
+uvicorn[standard]==0.41.0
+httpx==0.29.0
+python-dotenv==1.2.4
